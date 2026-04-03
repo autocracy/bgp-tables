@@ -1,0 +1,21 @@
+[package]
+name        = "feeder"
+version     = "0.1.0"
+edition     = "2021"
+description = "Downloads RouteViews MRT RIB dumps, aggregates by origin AS, and injects into BIRD2 via native BGP"
+license     = "MIT"
+
+[dependencies]
+# MRT file parser — handles bz2/gz decompression and all MRT record types
+bgpkit-parser = "0.15"
+# IP network types and arithmetic
+ipnet  = "2"
+# Date arithmetic for computing latest RIB slot URL
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+# Lightweight synchronous HTTP client for downloading RIB files to cache
+ureq   = "2"
+
+[profile.release]
+opt-level      = 3
+lto            = "thin"   # link-time optimisation without full rebuild cost
+codegen-units  = 1
